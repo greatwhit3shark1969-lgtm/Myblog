@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=VT323&family=Arima:wght@400;700&family=Catamaran:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
-  <link rel="icon" href="/favicon.png" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png">
   <script>(function(){const t=localStorage.getItem('rp-theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
   <style>
     .post-stamp {
@@ -21,21 +21,18 @@
       text-transform: uppercase;
     }
     .post-header-block { margin-bottom: 1.2rem; }
-    .post-number {
-      font-size: 0.7rem;
-      color: var(--accent);
-      letter-spacing: 2px;
-      margin-bottom: 0.2rem;
-    }
     .post-title-main {
-      font-family: 'VT323', monospace;
+      font-family: var(--font-display);
       font-size: clamp(2rem, 8vw, 3.2rem);
       color: var(--text-bright);
       letter-spacing: 3px;
       line-height: 1.1;
       margin-bottom: 0.3rem;
     }
-    .post-title-main.ta-title { font-family: 'Arima', serif; }
+    .post-title-main[lang="ta"],
+    .post-body[lang="ta"] h3 { letter-spacing: 0; }
+    .post-body[lang="ta"] p { font-size: 1rem; }
+    .post-body[lang="ta"] blockquote { font-style: normal; }
     .post-dateline {
       font-size: 0.72rem;
       color: var(--text-dim);
@@ -114,9 +111,6 @@
 
         <div class="post-header-block">
           <span class="post-stamp">writing</span>
-          <div class="post-number">
-            {% if page.id %}#{{ page.id }}{% endif %}
-          </div>
           <h1 class="post-title-main {% if page.lang == 'ta' %}ta-title{% endif %}"
               {% if page.lang %}lang="{{ page.lang }}"{% endif %}>
             {{ page.title }}
@@ -131,7 +125,7 @@
           {% endif %}
         </div>
 
-        <div class="post-body">
+        <div class="post-body" {% if page.lang %}lang="{{ page.lang }}"{% endif %}>
           {{ content }}
         </div>
 
