@@ -32,7 +32,6 @@ layout: null
     .entry-title[lang="ta"] + .entry-sub { letter-spacing: 0; }
     .entry-sub { font-size: 0.62rem; color: var(--text-dim); letter-spacing: 1px; }
     .entry-date { font-size: 0.68rem; color: var(--text-dim); white-space: nowrap; }
-    .section-gap { margin-top: 2rem; }
     @media (max-width: 600px) {
       .entry-row { grid-template-columns: 2.2rem 1fr; }
       .entry-date { display: none; }
@@ -65,42 +64,25 @@ layout: null
     <main class="site-main">
       <div class="col-main">
 
-        <h2 class="section-label">Recent Writing</h2>
+        <h2 class="section-label">Recents</h2>
         <div class="h-rule-thin"></div>
-        {% for post in site.posts limit:3 %}
-        <a class="entry-row" href="{{ post.url }}">
-          <span class="entry-num">#{{ post.id | default: forloop.index | prepend: '00' | slice: -3, 3 }}</span>
-          <span class="entry-inner">
-            <span class="entry-title" {% if post.lang %}lang="{{ post.lang }}"{% endif %}>{{ post.title }}</span>
-            {% if post.tags %}<span class="entry-sub">{{ post.tags | join: ', ' }}</span>{% endif %}
+        {% assign recents = site.posts | concat: site.philosophy | concat: site.medicine | concat: site.notes | sort: 'date' | reverse %}
+        {% for item in recents limit:4 %}
+        <a class="entry-row" href="{{ item.url }}">
+          <span class="entry-num" style="font-size:0.75rem;">
+            {% if item.stage == 'seed' %}🌱{% elsif item.stage == 'growing' %}🌿{% elsif item.stage == 'mature' %}🌳{% else %}·{% endif %}
           </span>
-          <span class="entry-date">{{ post.date | date: "%Y-%m-%d" }}</span>
+          <span class="entry-inner">
+            <span class="entry-title" {% if item.lang %}lang="{{ item.lang }}"{% endif %}>{{ item.title }}</span>
+            {% if item.topic %}<span class="entry-sub">{{ item.topic | downcase }}</span>{% elsif item.tags.size > 0 %}<span class="entry-sub">{{ item.tags | join: ', ' }}</span>{% endif %}
+          </span>
+          <span class="entry-date">{{ item.date | date: "%Y-%m-%d" }}</span>
         </a>
         {% endfor %}
+        {% if recents.size == 0 %}
+        <p class="no-posts">&gt; Nothing yet.</p>
+        {% endif %}
         <p style="margin-top:0.8rem;"><a href="text.html" class="read-more">[all text &rarr;]</a></p>
-
-        <div class="section-gap">
-          <h2 class="section-label">Recent Notes</h2>
-          <div class="h-rule-thin"></div>
-          {% assign all_notes = site.philosophy | concat: site.medicine | concat: site.notes | sort: 'date' | reverse %}
-          {% for note in all_notes limit:4 %}
-          <a class="entry-row" href="{{ note.url }}">
-            <span class="entry-num" style="font-size:0.75rem;">
-              {% if note.stage == 'seed' %}🌱{% elsif note.stage == 'growing' %}🌿{% elsif note.stage == 'mature' %}🌳{% else %}·{% endif %}
-            </span>
-            <span class="entry-inner">
-              <span class="entry-title">{{ note.title }}</span>
-              {% if note.topic %}<span class="entry-sub">{{ note.topic | downcase }}</span>{% endif %}
-            </span>
-            <span class="entry-date">{{ note.date | date: "%Y-%m-%d" }}</span>
-          </a>
-          {% endfor %}
-          {% assign total = site.philosophy.size | plus: site.medicine.size | plus: site.notes.size %}
-          {% if total == 0 %}
-          <p class="no-posts">&gt; No notes yet.</p>
-          {% endif %}
-          <p style="margin-top:0.8rem;"><a href="text.html" class="read-more">[all notes &rarr;]</a></p>
-        </div>
 
       </div>
 
