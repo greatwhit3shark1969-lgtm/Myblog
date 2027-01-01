@@ -2,6 +2,7 @@ title: RadioPotti
 description: between Lethe and Mnemosyne
 url: "https://radiopotti.space"
 baseurl: ""
+timezone: Asia/Manila
 
 # Build settings
 markdown: kramdown
