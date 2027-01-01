@@ -6,6 +6,7 @@ topic: resetdays
 stage: seed
 ---
 
+{: style="white-space: pre-line"}
 24h SA 2
 6:39:40
 why are energy drinks carbonated ?
