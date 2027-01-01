@@ -878,3 +878,44 @@ footer {
     padding: 0 2rem 3rem;
   }
 }
+/* ---- TERRARUM FOR TAMIL (keep at the very bottom) ---- */
+@font-face {
+  font-family: 'Terrarum';
+  src: url('/assets/fonts/TerrarumSansBitmap.woff2') format('woff2');
+  unicode-range: U+0B80-0BFF, U+200C-200D, U+25CC; /* Tamil only */
+  font-weight: 100 900;  /* no fake bold smearing the pixels */
+  size-adjust: 125%;     /* 16px text draws Tamil at 20px */
+  font-display: swap;
+}
+
+:root {
+  --font-text: 'Terrarum', 'Courier Prime', 'Courier New', monospace;
+  --font-display: 'Terrarum', 'VT323', monospace;
+}
+
+body,
+.topbar-left,
+.theme-toggle,
+[lang="ta"] {
+  font-family: var(--font-text);
+}
+
+.sys-time,
+.blog-title,
+.post-title,
+.post-body h3,
+.topic-title,
+.ta-title {
+  font-family: var(--font-display);
+}
+
+/* spacing pulls Tamil letters apart */
+[lang="ta"],
+.ta-title {
+  letter-spacing: 0;
+}
+
+.post-body [lang="ta"] { font-size: 1rem; }
+.post-body h3[lang="ta"] { font-size: 1.5rem; }
+.topbar [lang="ta"] { font-size: 0.8rem; }
+
